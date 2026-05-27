@@ -1,0 +1,15 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: sanrafael-postgres
+    environment:
+      POSTGRES_DB: sanrafael_status
+      POSTGRES_USER: sanrafael
+      POSTGRES_PASSWORD: sanrafael
+    ports:
+      - "5432:5432"
+    volumes:
+      - sanrafael-postgres-data:/var/lib/postgresql/data
+
+volumes:
+  sanrafael-postgres-data:

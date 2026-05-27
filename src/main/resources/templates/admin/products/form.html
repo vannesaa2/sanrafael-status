@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nuevo Producto — Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --purple:       #5b3fa6;
+            --purple-dark:  #3d2878;
+            --purple-light: #ede9f8;
+            --teal:         #00a99d;
+            --teal-light:   #e0f7f6;
+            --gray-50:      #f8f7fc;
+            --gray-100:     #eeecf7;
+            --gray-300:     #d0cce8;
+            --gray-500:     #8880b0;
+            --text:         #1e1852;
+            --shadow-sm:    0 2px 8px rgba(91,63,166,0.10);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Outfit', sans-serif; background: var(--gray-50); color: var(--text); }
+
+        .layout { display: flex; min-height: 100vh; }
+
+        .sidebar {
+            width: 240px; flex-shrink: 0;
+            background: linear-gradient(180deg, var(--purple-dark) 0%, var(--purple) 100%);
+            padding: 28px 0; display: flex; flex-direction: column;
+            position: sticky; top: 0; height: 100vh;
+        }
+        .sidebar-logo { padding: 0 24px 28px; border-bottom: 1px solid rgba(255,255,255,0.12); margin-bottom: 20px; }
+        .sidebar-icon { font-size: 1.8rem; margin-bottom: 6px; }
+        .sidebar-name { color: white; font-weight: 700; font-size: 0.95rem; }
+        .sidebar-sub  { color: rgba(255,255,255,0.6); font-size: 0.72rem; }
+        .sidebar-link {
+            display: flex; align-items: center; gap: 10px;
+            padding: 11px 24px; color: rgba(255,255,255,0.75);
+            text-decoration: none; font-size: 0.875rem; font-weight: 500;
+            transition: background 0.15s, color 0.15s;
+        }
+        .sidebar-link:hover { background: rgba(255,255,255,0.12); color: white; }
+        .sidebar-bottom { margin-top: auto; padding: 0 20px; }
+        .btn-logout {
+            width: 100%; padding: 10px;
+            background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8);
+            border: 1px solid rgba(255,255,255,0.2); border-radius: 8px;
+            font-size: 0.82rem; font-weight: 600; cursor: pointer;
+            font-family: 'Outfit', sans-serif; transition: background 0.15s;
+        }
+        .btn-logout:hover { background: rgba(255,255,255,0.18); }
+
+        .main { flex: 1; padding: 36px 40px; }
+
+        .page-header { margin-bottom: 28px; }
+        .breadcrumb {
+            font-size: 0.78rem; color: var(--gray-500); margin-bottom: 8px;
+        }
+        .breadcrumb a { color: var(--purple); text-decoration: none; font-weight: 500; }
+        .breadcrumb a:hover { text-decoration: underline; }
+        .page-title { font-size: 1.5rem; font-weight: 800; }
+
+        .form-card {
+            background: white;
+            border: 1.5px solid var(--gray-100);
+            border-radius: 16px;
+            padding: 32px;
+            max-width: 580px;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .form-group { margin-bottom: 22px; }
+
+        label {
+            font-size: 0.82rem; font-weight: 600;
+            display: block; margin-bottom: 8px; color: var(--text);
+        }
+        .label-hint { font-weight: 400; color: var(--gray-500); margin-left: 4px; }
+
+        input[type="text"], input[type="url"] {
+            width: 100%;
+            padding: 11px 15px;
+            border: 1.5px solid var(--gray-300);
+            border-radius: 10px;
+            font-size: 0.9rem;
+            outline: none;
+            font-family: 'Outfit', sans-serif;
+            color: var(--text);
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        input:focus {
+            border-color: var(--purple);
+            box-shadow: 0 0 0 3px rgba(91,63,166,0.12);
+        }
+
+        .divider { border: none; border-top: 1px solid var(--gray-100); margin: 24px 0; }
+
+        .form-actions { display: flex; gap: 12px; align-items: center; }
+
+        .btn {
+            padding: 11px 24px; border-radius: 10px;
+            font-size: 0.9rem; font-weight: 700;
+            cursor: pointer; text-decoration: none;
+            border: none; display: inline-flex; align-items: center; gap: 6px;
+            transition: all 0.18s; font-family: 'Outfit', sans-serif;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--purple) 0%, var(--purple-dark) 100%);
+            color: white; box-shadow: 0 3px 12px rgba(91,63,166,0.3);
+        }
+        .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 5px 16px rgba(91,63,166,0.38); }
+
+        .btn-ghost {
+            background: transparent; color: var(--gray-500);
+            border: 1.5px solid var(--gray-300);
+        }
+        .btn-ghost:hover { border-color: var(--gray-500); color: var(--text); }
+    </style>
+</head>
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <img src="/images/logo.jpg" alt="Logo Hospital San Rafael"
+                 style="height:48px; width:auto; object-fit:contain; margin-bottom:6px;">
+            <div class="sidebar-name">Hospital San Rafael</div>
+            <div class="sidebar-sub">Panel de administración</div>
+        </div>
+        <a th:href="@{/admin/products}" class="sidebar-link">📦 Productos</a>
+        <a th:href="@{/}" class="sidebar-link">🌐 Portal público</a>
+        <div class="sidebar-bottom">
+            <form th:action="@{/logout}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+                <button type="submit" class="btn-logout">↩ Cerrar sesión</button>
+            </form>
+        </div>
+    </aside>
+
+    <main class="main">
+        <div class="page-header">
+            <div class="breadcrumb">
+                <a th:href="@{/admin/products}">Productos</a> › Nuevo producto
+            </div>
+            <div class="page-title">Nuevo producto</div>
+        </div>
+
+        <div class="form-card">
+            <form th:action="@{/admin/products}" method="post">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+                <div class="form-group">
+                    <label>Nombre <span class="label-hint">requerido</span></label>
+                    <input type="text" name="name" placeholder="Ej: Sistema de Admisiones" required/>
+                </div>
+
+                <div class="form-group">
+                    <label>Descripción <span class="label-hint">opcional</span></label>
+                    <input type="text" name="description" placeholder="Breve descripción del sistema"/>
+                </div>
+
+                <div class="form-group">
+                    <label>URL de salud <span class="label-hint">requerido</span></label>
+                    <input type="url" name="healthUrl" placeholder="http://servidor:8080/api/health" required/>
+                </div>
+
+                <hr class="divider"/>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">✓ Guardar producto</button>
+                    <a th:href="@{/admin/products}" class="btn btn-ghost">Cancelar</a>
+                </div>
+            </form>
+        </div>
+    </main>
+</div>
+</body>
+</html>
